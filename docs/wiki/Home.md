@@ -1,6 +1,6 @@
 # Rise Backend Practice — Wiki
 
-Welcome to the project documentation. This wiki is maintained in the repository under \`docs/wiki/\` so that documentation changes can be reviewed in pull requests alongside code.
+Welcome to the project documentation. This wiki is maintained in the repository under `docs/wiki/` so that documentation changes can be reviewed in pull requests alongside code.
 
 ## Start here
 
@@ -22,7 +22,7 @@ Welcome to the project documentation. This wiki is maintained in the repository 
 | Validation | Zod |
 | Image storage | Cloudflare R2-compatible S3 client + Sharp |
 | Email | Nodemailer |
-| API contract | OpenAPI file at \`openApi/index.yaml\` |
+| API contract | OpenAPI file at `openApi/index.yaml` |
 
 ## Documentation rules
 
