@@ -1,0 +1,12 @@
+openapi: 3.0.3
+
+info:
+  title: Backend Setup Api
+  description: API Swagger Documentation
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:5000
+    description: Local development server
+
+paths: {}
