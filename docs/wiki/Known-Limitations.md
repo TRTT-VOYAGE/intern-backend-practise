@@ -11,11 +11,11 @@ This page records limitations visible in the current source snapshot. It is not 
 | Authentication service | Login implementation contains demonstration-user logic rather than database-backed credential verification | **TODO — source confirmed** |
 | Redis startup | Redis helper exists but is not called by inspected server bootstrap | **NOT WIRED — source confirmed** |
 | Redis demo handlers | Counter and likes handlers do not send responses; several others return generic messages | **FAIL — source confirmed** |
-| Automated tests | \`test\` script is a placeholder that exits with an error | **NOT IMPLEMENTED** |
-| OpenAPI | \`paths\` is empty | **NOT DOCUMENTED** |
+| Automated tests | `test` script is a placeholder that exits with an error | **NOT IMPLEMENTED** |
+| OpenAPI | `paths` is empty | **NOT DOCUMENTED** |
 | Environment validation | Environment values are not comprehensively validated at startup | **TODO** |
 | Docker production mode | Dockerfile starts the development server | **NOT PRODUCTION-HARDENED** |
-| Dependency hygiene | \`node_modules/\` is tracked in the repository tree | **TODO — cleanup needed** |
+| Dependency hygiene | `node_modules/` is tracked in the repository tree | **TODO — cleanup needed** |
 
 ## Recommended order
 
@@ -25,7 +25,7 @@ This page records limitations visible in the current source snapshot. It is not 
 4. Replace the placeholder test script with a test runner and unit/integration coverage.
 5. Document implemented endpoints in OpenAPI and keep it synchronized with routes.
 6. Validate required environment variables at startup and separate development/production configuration.
-7. Stop tracking generated \`node_modules/\` without rewriting shared Git history.
+7. Stop tracking generated `node_modules/` without rewriting shared Git history.
 8. Add a production Docker start target and review exposed database/cache ports.
 
 ## What has not been proven
