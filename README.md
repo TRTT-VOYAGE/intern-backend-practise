@@ -23,72 +23,72 @@ Install Node.js 22, pnpm 12.21.0, and Docker with the Compose plugin. PostgreSQL
 
 ### 2. Install dependencies
 
-\`\`\`bash
+```bash
 corepack enable
 corepack prepare pnpm@12.21.0 --activate
 pnpm install --frozen-lockfile
-\`\`\`
+```
 
 ### 3. Configure environment
 
-\`\`\`bash
+```bash
 cp .env.example .env
-\`\`\`
+```
 
-Edit \`.env\` for your local services. The example contains development placeholders only. Never commit real passwords, tokens, private URLs, or production credentials.
+Edit `.env` for your local services. The example contains development placeholders only. Never commit real passwords, tokens, private URLs, or production credentials.
 
 ### 4. Start PostgreSQL and Redis
 
-\`\`\`bash
+```bash
 docker compose up -d postgres redis
-\`\`\`
+```
 
-The Compose file exposes PostgreSQL on \`localhost:5432\` and Redis on \`localhost:6379\` for local development. Its database credentials are development defaults; do not reuse them in production.
+The Compose file exposes PostgreSQL on `localhost:5432` and Redis on `localhost:6379` for local development. Its database credentials are development defaults; do not reuse them in production.
 
 ### 5. Generate Prisma Client
 
-\`\`\`bash
+```bash
 pnpm exec prisma generate
-\`\`\`
+```
 
 For a local database that needs the checked-in migrations applied:
 
-\`\`\`bash
+```bash
 pnpm exec prisma migrate deploy
-\`\`\`
+```
 
-Confirm \`DATABASE_URL\` points to the intended local database before running migrations.
+Confirm `DATABASE_URL` points to the intended local database before running migrations.
 
 ### 6. Run the development server
 
-\`\`\`bash
+```bash
 pnpm dev
-\`\`\`
+```
 
-The default application port is \`5000\`. The root route is \`GET http://localhost:5000/\`.
+The default application port is `5000`. The root route is `GET http://localhost:5000/`.
 
 ## Available scripts
 
 | Command | Purpose |
 | --- | --- |
-| \`pnpm dev\` | Start the TypeScript server with watch mode |
-| \`pnpm build\` | Compile TypeScript using \`tsc\` |
-| \`pnpm swagger\` | Lint \`openApi/index.yaml\` |
-| \`pnpm redocly\` | Bundle the OpenAPI document into \`swagger.yaml\` |
-| \`pnpm test\` | **Not implemented** — current placeholder exits with an error |
+| `pnpm dev` | Start the TypeScript server with watch mode |
+| `pnpm build` | Compile TypeScript using `tsc` |
+| `pnpm swagger` | Lint `openApi/index.yaml` |
+| `pnpm redocly` | Bundle the OpenAPI document into `swagger.yaml` |
+| `pnpm test` | **Not implemented** — current placeholder exits with an error |
 
 A successful TypeScript build is not evidence that HTTP routes, database access, Redis, SMTP, or R2 work at runtime.
 
 ## API overview
 
-The application mounts module routes below \`/api/v1\`.
+The application mounts module routes below `/api/v1`.
 
 | Route | Purpose | Current status |
 | --- | --- | --- |
-| \`GET /\` | Basic server response | Implemented |
-| \`POST /api/v1/auth/register\` | Registration with request validation and optional avatar upload middleware | Partial; avatar is not passed to the service |
-| \`POST /api/v1/auth/login\` | Login | Incomplete; current controller does not send a response |
-| \`/api/v1/redis-demo/*\` | Redis learning/demo endpoints | Experimental; some handlers do not send responses |
+| `GET /` | Basic server response | Implemented |
+| `POST /api/v1/auth/register` | Registration with request validation and optional avatar upload middleware | Partial; avatar is not passed to the service |
+| `POST /api/v1/auth/login` | Login | Incomplete; current controller does not send a response |
+| `/api/v1/redis-demo/*` | Redis learning/demo endpoints | Experimental; some handlers do not send responses |
 
 See the [API reference](docs/wiki/API-Reference.md) for the route inventory and limitations. Do not treat demo endpoints as stable production APIs.
 
@@ -101,16 +101,15 @@ See the [API reference](docs/wiki/API-Reference.md) for the route inventory and 
 - [API reference](docs/wiki/API-Reference.md)
 - [Development guide](docs/wiki/Development.md)
 - [Known limitations and roadmap](docs/wiki/Known-Limitations.md)
-- [Backend audit and remediation plan](docs/AUDIT-AND-REMEDIATION.md) — historical audit notes; re-check against the current branch before treating as current status.
 
 ## Contributing
 
 1. Open an issue to discuss substantial changes.
-2. Create a focused branch from the latest \`main\`.
+2. Create a focused branch from the latest `main`.
 3. Explain behavior changes and configuration requirements in the pull request.
 4. Include build and test evidence. If a check was not run, label it **NOT TESTED**.
 5. Never include secrets, real user data, or unrelated generated files.
 
 ## License
 
-The package metadata currently declares \`ISC\`, but a repository-level license file was not present in the audited tree. Check with the repository owner before redistributing this project or assuming the package metadata settles repository-wide licensing.
+The package metadata currently declares `ISC`, but a repository-level license file was not present in the audited tree. Check with the repository owner before redistributing this project or assuming the package metadata settles repository-wide licensing.
